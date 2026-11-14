@@ -1,6 +1,6 @@
 using UnityEngine;
 using UnityEngine.UI;
-using TMPro; // Use TextMeshPro para textos
+using TMPro;
 
 public class GUIController : MonoBehaviour
 {
@@ -14,14 +14,12 @@ public class GUIController : MonoBehaviour
 
     private void OnEnable()
     {
-        // Inscreve-se nos eventos (Observer)
         RoboController.OnCooldownAtualizado += AtualizarBarra;
         GameManager.OnPlacarAtualizado += AtualizarPlacar;
     }
 
     private void OnDisable()
     {
-        // Cancela inscrição para evitar erros de memória
         RoboController.OnCooldownAtualizado -= AtualizarBarra;
         GameManager.OnPlacarAtualizado -= AtualizarPlacar;
     }
@@ -44,7 +42,7 @@ public class GUIController : MonoBehaviour
 
     private void AtualizarPlacar(int p1, int p2)
     {
-        if (textoPlacarP1 != null) textoPlacarP1.text = $"P1: {p1}";
-        if (textoPlacarP2 != null) textoPlacarP2.text = $"P2: {p2}";
+        if (textoPlacarP1 != null) textoPlacarP1.text = p1.ToString();
+        if (textoPlacarP2 != null) textoPlacarP2.text = p2.ToString();
     }
 }

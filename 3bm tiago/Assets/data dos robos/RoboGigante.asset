@@ -13,7 +13,7 @@ MonoBehaviour:
   m_Name: RoboGigante
   m_EditorClassIdentifier: Assembly-CSharp::RoboData
   nomeRobo: escanor
-  modeloPrefab: {fileID: 2897483752038542996, guid: 3f3236d6172ea04458ea6453c3e4fc37, type: 3}
+  modeloPrefab: {fileID: 7673487251499248760, guid: c98043d57e0190845b790d7b92990bee, type: 3}
   materialPrimario: {fileID: 2100000, guid: 3a978b16d026f5a4ca6bb49743d58d1e, type: 2}
   materialSecundario: {fileID: 2100000, guid: 2b88ae966bcae664a8761161a7c53034, type: 2}
   escalaTamanho: 1

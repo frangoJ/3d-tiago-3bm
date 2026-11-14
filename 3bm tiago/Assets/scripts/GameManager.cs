@@ -37,8 +37,27 @@ public class GameManager : MonoBehaviour
         // Inicia o jogo indo para a seleção (se estiver na cena _Boot)
         if (SceneManager.GetActiveScene().name == "_Boot")
         {
-            SceneManager.LoadScene("Selecao");
+            SceneManager.LoadScene("Menu");
         }
+    }
+    
+    public void DefinirEscolhas(int indiceP1, int indiceP2)
+    {
+        if (todosOsRobos == null || todosOsRobos.Length == 0) return;
+
+        roboPlayer1 = todosOsRobos[indiceP1];
+        roboPlayer2 = todosOsRobos[indiceP2];
+        
+        // Se os dois jogadores escolherem o mesmo robô, ativa a cor secundária no P2
+        player2UsaCorSecundaria = (indiceP1 == indiceP2);
+
+        // Reinicia o placar para a nova partida
+        roundsPlayer1 = 0;
+        roundsPlayer2 = 0;
+
+        // Carrega a arena e a interface por cima (modo aditivo)
+        UnityEngine.SceneManagement.SceneManager.LoadScene("Gameplay");
+        UnityEngine.SceneManagement.SceneManager.LoadScene("GUI", UnityEngine.SceneManagement.LoadSceneMode.Additive);
     }
 
     public void IniciarPartida(RoboData p1, RoboData p2)

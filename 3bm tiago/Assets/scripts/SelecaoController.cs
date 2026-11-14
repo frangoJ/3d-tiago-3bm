@@ -4,52 +4,64 @@ using TMPro;
 
 public class SelecaoController : MonoBehaviour
 {
-    public TextMeshProUGUI textoRoboP1;
-    public TextMeshProUGUI textoRoboP2;
-    public Button botaoIniciar;
+    [Header("Textos e Botões")]
+    public TextMeshProUGUI textoStatus;
+    public Button botaoPlay;
+    public Button[] botoesRobos; // Arraste os 5 botões aqui na ordem (0 a 4)
 
-    private int indexP1 = 0;
-    private int indexP2 = 0;
-    private bool p1Confirmado = false;
-    private bool p2Confirmado = false;
+    private int indiceP1 = -1;
+    private int indiceP2 = -1;
 
     private void Start()
     {
-        AtualizarUI();
+        if (textoStatus != null)
+            textoStatus.text = "Player 1: Escolha seu Robô!";
+
+        // Deixa o botão Play desativado até os dois escolherem
+        if (botaoPlay != null)
+            botaoPlay.interactable = false;
     }
 
-    public void MudarRoboP1(int direcao)
+    public void SelecionarRobo(int indiceRobo)
     {
-        if (p1Confirmado) return;
-        int total = GameManager.Instance.todosOsRobos.Length;
-        indexP1 = (indexP1 + direcao + total) % total;
-        AtualizarUI();
-    }
-
-    public void MudarRoboP2(int direcao)
-    {
-        if (p2Confirmado) return;
-        int total = GameManager.Instance.todosOsRobos.Length;
-        indexP2 = (indexP2 + direcao + total) % total;
-        AtualizarUI();
-    }
-
-    public void ConfirmarP1() { p1Confirmado = true; VerificarInicio(); }
-    public void ConfirmarP2() { p2Confirmado = true; VerificarInicio(); }
-
-    private void AtualizarUI()
-    {
-        textoRoboP1.text = GameManager.Instance.todosOsRobos[indexP1].nomeRobo;
-        textoRoboP2.text = GameManager.Instance.todosOsRobos[indexP2].nomeRobo;
-    }
-
-    private void VerificarInicio()
-    {
-        if (p1Confirmado && p2Confirmado)
+        if (indiceP1 == -1)
         {
-            RoboData r1 = GameManager.Instance.todosOsRobos[indexP1];
-            RoboData r2 = GameManager.Instance.todosOsRobos[indexP2];
-            GameManager.Instance.IniciarPartida(r1, r2);
+            indiceP1 = indiceRobo;
+            MarcarBotao(indiceRobo, "P1 ESCOLHEU");
+
+            if (textoStatus != null)
+                textoStatus.text = "Player 2: Escolha seu Robô!";
+        }
+        else if (indiceP2 == -1)
+        {
+            indiceP2 = indiceRobo;
+            MarcarBotao(indiceRobo, indiceP1 == indiceP2 ? "P1 & P2" : "P2 ESCOLHEU");
+
+            if (textoStatus != null)
+                textoStatus.text = "Tudo pronto! Aperte PLAY!";
+
+            // Libera o botão Play
+            if (botaoPlay != null)
+                botaoPlay.interactable = true;
+        }
+    }
+
+    private void MarcarBotao(int indice, string textoMarcacao)
+    {
+        if (botoesRobos != null && indice >= 0 && indice < botoesRobos.Length && botoesRobos[indice] != null)
+        {
+            TextMeshProUGUI textoBtn = botoesRobos[indice].GetComponentInChildren<TextMeshProUGUI>();
+            if (textoBtn != null)
+                textoBtn.text = textoMarcacao;
+        }
+    }
+
+    // Ligue o seu botão PLAY neste método!
+    public void IniciarPartida()
+    {
+        if (indiceP1 != -1 && indiceP2 != -1 && GameManager.Instance != null)
+        {
+            GameManager.Instance.DefinirEscolhas(indiceP1, indiceP2);
         }
     }
 }
