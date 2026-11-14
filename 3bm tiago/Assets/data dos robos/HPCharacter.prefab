@@ -2131,7 +2131,7 @@ GameObject:
   - component: {fileID: 5792442237151477958}
   m_Layer: 0
   m_Name: HPCharacter
-  m_TagString: Untagged
+  m_TagString: Player
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
