@@ -509,7 +509,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: d387fe2886794ca4588673c9fbbf5748, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::SpawnerMoedas
-  prefabMoeda: {fileID: 8307922778041397843, guid: f5acd3e2a3e773342bea966e77048f53, type: 3}
+  prefabMoeda: {fileID: 6200770005712210987, guid: f5acd3e2a3e773342bea966e77048f53, type: 3}
   intervaloSpawn: 4
   limiteArenaX: {x: -9, y: 9}
   limiteArenaZ: {x: -14, y: 14}
