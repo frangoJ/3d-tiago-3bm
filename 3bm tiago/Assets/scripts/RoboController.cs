@@ -8,7 +8,6 @@ public class RoboController : MonoBehaviour
     [Header("Identificação")]
     public int playerID = 1; // 1 ou 2
     public RoboData dadosRobo;
-    public MeshRenderer malhaVisual;
 
     private Rigidbody rb;
     private ControlesRobos inputActions;
@@ -17,42 +16,56 @@ public class RoboController : MonoBehaviour
 
     private float bonusVelocidade = 0f;
     private float bonusForca = 0f;
+    private int moedasColetadas = 0;
 
     private float timerRecarga;
     public bool PodeEmpurrar => dadosRobo != null && timerRecarga >= dadosRobo.tempoRecarga;
 
+    // Padrão Observer (Eventos para a GUI)
     public static event Action<int, float> OnCooldownAtualizado;
+    public static event Action<int, int> OnMoedasAtualizadas;
 
     private void Awake()
     {
         rb = GetComponent<Rigidbody>();
-        anim = GetComponentInChildren<Animator>(); // Pega o Animator do modelo
+        anim = GetComponentInChildren<Animator>();
         inputActions = new ControlesRobos();
     }
 
     private void Start()
     {
+        bool usarCorSecundaria = false;
+
         if (GameManager.Instance != null)
         {
             dadosRobo = (playerID == 1) ? GameManager.Instance.roboPlayer1 : GameManager.Instance.roboPlayer2;
-            bool usarCorSecundaria = (playerID == 2 && GameManager.Instance.player2UsaCorSecundaria);
-            
-            if (malhaVisual != null && dadosRobo != null)
-            {
-                malhaVisual.material = usarCorSecundaria ? dadosRobo.materialSecundario : dadosRobo.materialPrimario;
-            }
+            usarCorSecundaria = (playerID == 2 && GameManager.Instance.player2UsaCorSecundaria);
         }
 
-        AplicarAtributosIniciais();
+        AplicarAtributosIniciais(usarCorSecundaria);
         ConfigurarInputs();
     }
 
-    private void AplicarAtributosIniciais()
+    private void AplicarAtributosIniciais(bool usarCorSecundaria)
     {
         if (dadosRobo == null) return;
+
         transform.localScale = Vector3.one * dadosRobo.escalaTamanho;
         timerRecarga = dadosRobo.tempoRecarga;
+        moedasColetadas = 0;
+
         OnCooldownAtualizado?.Invoke(playerID, 1f);
+        OnMoedasAtualizadas?.Invoke(playerID, moedasColetadas);
+
+        Material matEscolhido = usarCorSecundaria ? dadosRobo.materialSecundario : dadosRobo.materialPrimario;
+        if (matEscolhido != null)
+        {
+            Renderer[] todasAsMalhas = GetComponentsInChildren<Renderer>(true);
+            foreach (Renderer malha in todasAsMalhas)
+            {
+                malha.material = matEscolhido;
+            }
+        }
     }
 
     private void ConfigurarInputs()
@@ -90,6 +103,8 @@ public class RoboController : MonoBehaviour
 
     private void FixedUpdate()
     {
+        rb.angularVelocity = Vector3.zero;
+
         if (dadosRobo != null) MoverRobo();
     }
 
@@ -131,8 +146,8 @@ public class RoboController : MonoBehaviour
         {
             if (col.gameObject == gameObject) continue;
 
-            RoboController inimigo = col.GetComponent<RoboController>();
-            if (inimigo != null)
+            RoboController inimigo = col.GetComponentInParent<RoboController>();
+            if (inimigo != null && inimigo != this)
             {
                 AplicarForcaNoInimigo(inimigo);
             }
@@ -156,7 +171,10 @@ public class RoboController : MonoBehaviour
 
     public void ColetarMoeda()
     {
+        moedasColetadas++;
         bonusVelocidade += 0.8f;
         bonusForca += 2.5f;
+
+        OnMoedasAtualizadas?.Invoke(playerID, moedasColetadas);
     }
 }
