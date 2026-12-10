@@ -18,6 +18,6 @@ MonoBehaviour:
   materialSecundario: {fileID: 2100000, guid: 9e5cc83de66fbe645bf7aad8cd420e3f, type: 2}
   escalaTamanho: 1
   velocidadeBase: 8
-  forcaEmpurraoBase: 15
+  forcaEmpurraoBase: 30
   raioAlcanceEmpurrao: 3.5
   tempoRecarga: 3

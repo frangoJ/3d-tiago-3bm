@@ -19,6 +19,7 @@ public class RoboController : MonoBehaviour
     private int moedasColetadas = 0;
 
     private float timerRecarga;
+    private float tempoAtordoado = 0f;
     public bool PodeEmpurrar => dadosRobo != null && timerRecarga >= dadosRobo.tempoRecarga;
 
     // Padrão Observer (Eventos para a GUI)
@@ -93,6 +94,11 @@ public class RoboController : MonoBehaviour
 
     private void Update()
     {
+        if (tempoAtordoado > 0f)
+        {
+            tempoAtordoado -= Time.deltaTime;
+        }
+
         if (dadosRobo != null && timerRecarga < dadosRobo.tempoRecarga)
         {
             timerRecarga += Time.deltaTime;
@@ -105,7 +111,10 @@ public class RoboController : MonoBehaviour
     {
         rb.angularVelocity = Vector3.zero;
 
-        if (dadosRobo != null) MoverRobo();
+        if (dadosRobo != null && tempoAtordoado <= 0f)
+        {
+            MoverRobo();
+        }
     }
 
     private void MoverRobo()
@@ -160,11 +169,15 @@ public class RoboController : MonoBehaviour
         float fatorProximidade = Mathf.Clamp01(1f - (distancia / dadosRobo.raioAlcanceEmpurrao)) + 0.5f;
         float forcaTotal = (dadosRobo.forcaEmpurraoBase + bonusForca) * fatorProximidade;
 
-        Vector3 direcaoArco = (transform.forward + Vector3.up * 0.65f).normalized;
+        Vector3 direcaoFrente = new Vector3(transform.forward.x, 0f, transform.forward.z).normalized;
+        Vector3 direcaoArco = (direcaoFrente + Vector3.up * 0.35f).normalized;
+
+        inimigo.tempoAtordoado = 0.4f;
 
         Rigidbody rbInimigo = inimigo.GetComponent<Rigidbody>();
         if (rbInimigo != null)
         {
+            rbInimigo.linearVelocity = Vector3.zero;
             rbInimigo.AddForce(direcaoArco * forcaTotal, ForceMode.Impulse);
         }
     }

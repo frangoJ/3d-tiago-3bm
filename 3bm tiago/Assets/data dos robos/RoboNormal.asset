@@ -16,8 +16,8 @@ MonoBehaviour:
   modeloPrefab: {fileID: 7673487251499248760, guid: c98043d57e0190845b790d7b92990bee, type: 3}
   materialPrimario: {fileID: 2100000, guid: 924126cae7cc5a94fb8699a277e8e519, type: 2}
   materialSecundario: {fileID: 2100000, guid: 3a978b16d026f5a4ca6bb49743d58d1e, type: 2}
-  escalaTamanho: 1
-  velocidadeBase: 8
-  forcaEmpurraoBase: 15
-  raioAlcanceEmpurrao: 3.5
-  tempoRecarga: 3
+  escalaTamanho: 3
+  velocidadeBase: 12
+  forcaEmpurraoBase: 30
+  raioAlcanceEmpurrao: 4
+  tempoRecarga: 6
